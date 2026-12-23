@@ -3,6 +3,7 @@ require("dotenv").config();
 const app = require("./app");
 
 const connectDatabase = require("./config/database");
+const openBrowser = require("./utils/openBrowser");
 
 const PORT = process.env.PORT || 4000;
 
@@ -37,6 +38,10 @@ async function startServer() {
             );
 
             console.log("-----------------------------------");
+
+            if (process.env.OPEN_BROWSER === "true") {
+                openBrowser(`http://localhost:${PORT}/api-docs`);
+            }
 
         });
 
