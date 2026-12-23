@@ -2,10 +2,11 @@
   "name": "software-innovators-inventory-api",
   "version": "1.0.0",
   "description": "Backend API for Software Innovators Inventory",
-  "main": "src/server.js",
+  "main": "backend/src/server.js",
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
+    "dec": "nodemon backend/src/start-dev.js",
+    "dev": "nodemon backend/src/start-dev.js",
+    "start": "node backend/src/server.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -21,6 +22,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
     "nodemon": "^3.1.9"
   }
 }

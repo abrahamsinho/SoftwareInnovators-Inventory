@@ -23,7 +23,13 @@ Configurar variables de entorno:
 
 Crear archivo .env a partir de .env.example.
 
-Iniciar servidor:
+Iniciar servidor con MongoDB temporal y abrir Swagger:
+
+npm run dec
+
+`npm run dev` hace lo mismo.
+
+Para usar la `MONGODB_URI` configurada en `.env`:
 
 npm run dev
 
