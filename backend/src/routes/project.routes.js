@@ -4,7 +4,8 @@ const controller = require("../controllers/project.controller");
 
 const {
     protect,
-    authorize
+    authorize,
+    optionalAuth
 } = require("../middlewares/auth.middleware");
 
 const validate = require("../middlewares/validate.middleware");
@@ -37,6 +38,7 @@ const validate = require("../middlewares/validate.middleware");
  */
 router.get(
     "/",
+    optionalAuth,
     controller.list
 );
 
@@ -96,6 +98,7 @@ router.post(
  */
 router.get(
     "/:id",
+    optionalAuth,
     controller.getOne
 );
 

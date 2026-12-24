@@ -23,7 +23,7 @@ const {
 const app = express();
 
 // Seguridad HTTP
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 
 // Configuración CORS
 app.use(
@@ -84,7 +84,18 @@ app.use(
     })
 );
 
+// Límites adicionales para endpoints sensibles.
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { success: false, message: "Demasiados intentos. Intenta nuevamente más tarde." }
+});
+
 // Registrar rutas
+app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/login", authLimiter);
 app.use("/api/auth", authRoutes);
 
 app.use("/api/projects", projectRoutes);

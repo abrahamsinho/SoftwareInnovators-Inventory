@@ -1,4 +1,3 @@
-process.env.USE_MEMORY_DB = "true";
-process.env.OPEN_BROWSER = "true";
-
+// Compatibilidad con instalaciones anteriores.
+// El desarrollo utiliza la misma base configurada en .env.
 require("./server");

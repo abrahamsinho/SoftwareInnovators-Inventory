@@ -160,4 +160,18 @@ router.put(
     controller.saveHtml
 );
 
+
+// Historial y restauración de versiones.
+router.get(
+    "/:id/versions",
+    protect,
+    controller.getVersions
+);
+
+router.post(
+    "/:id/versions/:versionId/restore",
+    protect,
+    controller.restoreVersion
+);
+
 module.exports = router;

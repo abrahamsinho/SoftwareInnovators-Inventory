@@ -1,93 +1,15 @@
-const Project = require("../models/Project");
-const asyncHandler = require("../utils/asyncHandler");
-
-// Obtener proyectos
-exports.list = asyncHandler(async (req, res) => {
-
-    const filter =
-        req.user?.role === "admin"
-            ? {}
-            : { isPublished: true };
-
-    const projects = await Project.find(filter)
-        .sort({ createdAt: -1 });
-
-    res.json({
-        success: true,
-        results: projects.length,
-        data: { projects }
-    });
+const {query}=require("../config/database");const asyncHandler=require("../utils/asyncHandler");
+const map=r=>({...r,githubUrl:r.github_url,demoUrl:r.demo_url,isPublished:r.is_published,createdAt:r.created_at,updatedAt:r.updated_at});
+exports.list=asyncHandler(async(req,res)=>{
+ const page=Math.max(1,Number.parseInt(req.query.page,10)||1),limit=Math.min(50,Math.max(1,Number.parseInt(req.query.limit,10)||12)),v=[],w=[];
+ if(req.user?.role!=="admin")w.push("is_published=TRUE");
+ if(req.query.category&&["gym","store","other"].includes(req.query.category)){v.push(req.query.category);w.push(`category=$${v.length}`);}
+ if(req.query.search){v.push(`%${String(req.query.search).slice(0,100)}%`);w.push(`name ILIKE $${v.length}`);}
+ const where=w.length?"WHERE "+w.join(" AND "):"",count=await query(`SELECT COUNT(*)::int total FROM projects ${where}`,v);
+ v.push(limit,(page-1)*limit);const data=await query(`SELECT * FROM projects ${where} ORDER BY created_at DESC LIMIT $${v.length-1} OFFSET $${v.length}`,v);
+ res.json({success:true,data:{projects:data.rows.map(map)},pagination:{total:count.rows[0].total,page,limit,pages:Math.ceil(count.rows[0].total/limit)}});
 });
-
-// Obtener proyecto por ID
-exports.getOne = asyncHandler(async (req, res) => {
-
-    const project = await Project.findOne({
-        _id: req.params.id,
-        ...(req.user?.role === "admin"
-            ? {}
-            : { isPublished: true })
-    });
-
-    if (!project) {
-        res.status(404);
-        throw new Error("Proyecto no encontrado");
-    }
-
-    res.json({
-        success: true,
-        data: { project }
-    });
-});
-
-// Crear proyecto
-exports.create = asyncHandler(async (req, res) => {
-
-    const project = await Project.create(req.body);
-
-    res.status(201).json({
-        success: true,
-        data: { project }
-    });
-});
-
-// Actualizar proyecto
-exports.update = asyncHandler(async (req, res) => {
-
-    const project = await Project.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        {
-            new: true,
-            runValidators: true
-        }
-    );
-
-    if (!project) {
-        res.status(404);
-        throw new Error("Proyecto no encontrado");
-    }
-
-    res.json({
-        success: true,
-        data: { project }
-    });
-});
-
-// Eliminar proyecto
-exports.remove = asyncHandler(async (req, res) => {
-
-    const project = await Project.findByIdAndDelete(
-        req.params.id
-    );
-
-    if (!project) {
-        res.status(404);
-        throw new Error("Proyecto no encontrado");
-    }
-
-    res.json({
-        success: true,
-        message: "Proyecto eliminado"
-    });
-});
+exports.getOne=asyncHandler(async(req,res)=>{const v=[req.params.id],visibility=req.user?.role==="admin"?"":"AND is_published=TRUE";const {rows}=await query(`SELECT * FROM projects WHERE id=$1 ${visibility}`,v);if(!rows[0])return res.status(404).json({success:false,message:"Proyecto no encontrado"});res.json({success:true,data:{project:map(rows[0])}});});
+exports.create=asyncHandler(async(req,res)=>{const b=req.body;const {rows}=await query("INSERT INTO projects(name,slug,category,description,features,github_url,demo_url,screenshots,is_published) VALUES($1,$2,$3,$4,$5::jsonb,$6,$7,$8::jsonb,$9) RETURNING *",[b.name,b.slug,b.category||"other",b.description,JSON.stringify(b.features||[]),b.githubUrl||"",b.demoUrl||"",JSON.stringify(b.screenshots||[]),typeof b.isPublished==="boolean"?b.isPublished:true]);res.status(201).json({success:true,data:{project:map(rows[0])}});});
+exports.update=asyncHandler(async(req,res)=>{const fields={name:"name",slug:"slug",category:"category",description:"description",features:"features",githubUrl:"github_url",demoUrl:"demo_url",screenshots:"screenshots",isPublished:"is_published"},sets=[],v=[];for(const[k,c]of Object.entries(fields))if(req.body[k]!==undefined){v.push(["features","screenshots"].includes(k)?JSON.stringify(req.body[k]):req.body[k]);sets.push(`${c}=$${v.length}${["features","screenshots"].includes(k)?"::jsonb":""}`);}if(!sets.length)return res.status(400).json({success:false,message:"No enviaste campos válidos"});v.push(req.params.id);const {rows}=await query(`UPDATE projects SET ${sets.join(",")},updated_at=NOW() WHERE id=$${v.length} RETURNING *`,v);if(!rows[0])return res.status(404).json({success:false,message:"Proyecto no encontrado"});res.json({success:true,data:{project:map(rows[0])}});});
+exports.remove=asyncHandler(async(req,res)=>{const {rowCount}=await query("DELETE FROM projects WHERE id=$1",[req.params.id]);if(!rowCount)return res.status(404).json({success:false,message:"Proyecto no encontrado"});res.json({success:true,message:"Proyecto eliminado"});});

@@ -4,9 +4,10 @@
   "description": "Backend API for Software Innovators Inventory",
   "main": "backend/src/server.js",
   "scripts": {
-    "dec": "nodemon backend/src/start-dev.js",
-    "dev": "nodemon backend/src/start-dev.js",
-    "start": "node backend/src/server.js"
+    "dev": "npm run db:init && nodemon --watch backend/src backend/src/server.js",
+    "start": "node backend/src/server.js",
+    "check": "node --check backend/src/server.js",
+    "db:init": "node backend/src/scripts/init-db.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -17,12 +18,11 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.9.5",
     "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "pg": "^8.13.1"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^10.1.4",
     "nodemon": "^3.1.9"
   }
 }

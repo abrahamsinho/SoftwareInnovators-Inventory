@@ -512,6 +512,38 @@ const options = {
         },
       },
 
+      "/prototypes/{id}/versions": {
+        get: {
+          tags: ["Prototypes"],
+          summary: "Consultar historial de versiones del prototipo",
+          security: [{ cookieAuth: [] }],
+          parameters: [{
+            name: "id", in: "path", required: true,
+            schema: { type: "string" }
+          }],
+          responses: {
+            200: { description: "Historial de versiones" },
+            404: { description: "Prototipo no encontrado" }
+          }
+        }
+      },
+
+      "/prototypes/{id}/versions/{versionId}/restore": {
+        post: {
+          tags: ["Prototypes"],
+          summary: "Restaurar una versión anterior",
+          security: [{ cookieAuth: [] }],
+          parameters: [
+            { name: "id", in: "path", required: true, schema: { type: "string" } },
+            { name: "versionId", in: "path", required: true, schema: { type: "string" } }
+          ],
+          responses: {
+            200: { description: "Versión restaurada" },
+            404: { description: "Prototipo o versión no encontrados" }
+          }
+        }
+      },
+
       "/requests/{id}": {
         patch: {
           tags: ["Requests"],
