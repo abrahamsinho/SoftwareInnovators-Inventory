@@ -31,8 +31,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .o{display:flex;align-items:center;gap:12px;color:var(--tenue);font-size:.72rem;margin:4px 0 14px}
 .o::before,.o::after{content:"";flex:1;height:1px;background:var(--borde)}
 .social{display:flex;gap:12px;flex-wrap:wrap}
-.social button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;height:36px;border:1px solid var(--borde);border-radius:6px;font-size:.76rem;font-weight:600;white-space:nowrap}
-.social button:hover{background:var(--campo)}
+.social a{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;height:36px;border:1px solid var(--borde);border-radius:6px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.social a:hover{background:var(--campo)}
 .social img{width:16px;height:16px;mix-blend-mode:lighten}
 .invitado{display:flex;gap:12px;align-items:center;margin-top:20px;border:1px solid var(--ambar);background:#cf94461f;border-radius:7px;padding:13px 14px}
 .invitado:hover{background:#cf944633;text-decoration:none}
@@ -41,4 +41,5 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .invitado svg{flex:none;color:var(--ambar)}
 footer{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.72rem;color:var(--tenue)}
 @media(max-width:860px){&{grid-template-columns:1fr}.marca{order:2;border:0;padding-top:32px}}
+&.solo{grid-template-columns:1fr}
 }

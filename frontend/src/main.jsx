@@ -1,24 +1,18 @@
-import {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import Login from './pages/Login/Login';
-import Home from './pages/Home/Home';
-import {api} from './services/api';
+import {BrowserRouter,Routes,Route,Navigate} from 'react-router-dom';
+import {AppProvider} from './context/App';
+import Layout from './layouts/Layout';
 import './base.css';
-
-function App(){
-  const [usuario,setUsuario]=useState(null);
-  const [ruta,setRuta]=useState(location.hash);
-  useEffect(()=>{
-    const cambio=()=>setRuta(location.hash);
-    addEventListener('hashchange',cambio);
-    api('/auth/me').then(r=>setUsuario(r.data.user)).catch(()=>{});
-    return ()=>removeEventListener('hashchange',cambio);
-  },[]);
-  const irCatalogo=u=>{setUsuario(u);location.hash='catalogo';};
-  const salir=async()=>{
-    if(usuario) await api('/auth/logout',{method:'POST'}).catch(()=>{});
-    setUsuario(null);location.hash='';
-  };
-  return ruta==='#catalogo'?<Home usuario={usuario} onSalir={salir}/>:<Login onEntrar={irCatalogo}/>;
-}
-createRoot(document.getElementById('root')).render(<App/>);
+import './pantallas.css';
+import './estilo.css';
+const P=import.meta.glob('./pages/*/*.jsx',{eager:true});
+const v=n=>{const C=P[`./pages/${n}/${n}.jsx`].default;return <C/>};
+const DENTRO={catalogo:'Catalogo','categoria/:tipo':'Categoria',explorar:'Explorar',plantillas:'Plantillas',favoritos:'Favoritos',dashboard:'Dashboard',configuracion:'Configuracion',compras:'Compras',soporte:'Soporte',notificaciones:'Notificaciones',cuenta:'Cuenta'};
+const FUERA={'proyecto/:slug':'Proyecto','proyecto/:slug/comprar':'Comprar',crear:'Crear',login:'Login',registro:'Register',recuperar:'Recuperar','oauth/google':'Google','oauth/github':'GitHub',terminos:'Terminos',privacidad:'Privacidad','soporte-publico':'Soporte'};
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter><AppProvider><Routes>
+    {Object.entries(FUERA).map(([r,n])=><Route key={r} path={r} element={<div className="entra" key={n}>{v(n)}</div>}/>)}
+    <Route element={<Layout/>}>{Object.entries(DENTRO).map(([r,n])=><Route key={r} path={r} element={v(n)}/>)}</Route>
+    <Route path="*" element={<Navigate to="/login" replace/>}/>
+  </Routes></AppProvider></BrowserRouter>
+);
