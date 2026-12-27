@@ -1,13 +1,14 @@
 {
   "name": "software-innovators-inventory-api",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Backend API for Software Innovators Inventory",
   "main": "backend/src/server.js",
   "scripts": {
-    "dev": "npm run db:init && nodemon --watch backend/src backend/src/server.js",
+    "dev": "npm run db:migrate && nodemon --watch backend/src backend/src/server.js",
     "start": "node backend/src/server.js",
-    "check": "node --check backend/src/server.js",
-    "db:init": "node backend/src/scripts/init-db.js"
+    "check": "node --check backend/src/scripts/migrate.js && node --check backend/src/server.js && node --check backend/src/app.js",
+    "db:init": "npm run db:migrate",
+    "db:migrate": "node backend/src/scripts/migrate.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
