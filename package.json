@@ -5,7 +5,7 @@
   "main": "backend/src/server.js",
   "scripts": {
     "dev": "npm run db:migrate && nodemon --watch backend/src backend/src/server.js",
-    "start": "node backend/src/server.js",
+    "start": "npm run db:migrate && node backend/src/server.js",
     "check": "node --check backend/src/scripts/migrate.js && node --check backend/src/server.js && node --check backend/src/app.js",
     "db:init": "npm run db:migrate",
     "db:migrate": "node backend/src/scripts/migrate.js"

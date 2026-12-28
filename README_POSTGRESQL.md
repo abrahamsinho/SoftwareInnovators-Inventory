@@ -16,4 +16,4 @@ UPDATE users SET role='admin' WHERE email='tu_correo@ejemplo.com';
 No compartas el archivo `.env`.
 
 ## Migraciones versionadas
-El proyecto ahora incluye `database/migrations/`. Ejecuta `npm run db:migrate` para aplicar únicamente migraciones pendientes. `npm run dev` también ejecuta este paso antes de iniciar el servidor. Conserva tu `.env` local y no lo compartas.
+El proyecto ahora incluye `database/migrations/`. Ejecuta `npm run db:migrate` para aplicar únicamente migraciones pendientes. `npm run dev` y `npm start` también ejecutan este paso antes de iniciar el servidor. Si `DATABASE_URL` apunta a una base en la nube, las migraciones se aplicarán allí. Conserva tu `.env` local y no lo compartas.
