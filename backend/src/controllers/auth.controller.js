@@ -28,3 +28,6 @@ exports.login = asyncHandler(async(req,res)=>{
 });
 exports.logout=asyncHandler(async(req,res)=>{res.clearCookie(process.env.COOKIE_NAME||'sii_token',cookieOptions());res.json({success:true,message:'Sesión cerrada correctamente'});});
 exports.me=asyncHandler(async(req,res)=>res.json({success:true,data:{user:req.user}}));
+exports.safeUser=safeUser;
+exports.tokenFor=tokenFor;
+exports.setCookie=setCookie;

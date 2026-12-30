@@ -1,6 +1,7 @@
 const router = require("express").Router();
 
 const controller = require("../controllers/auth.controller");
+const oauthController = require("../controllers/oauth.controller");
 
 const { protect } = require("../middlewares/auth.middleware");
 
@@ -114,5 +115,11 @@ router.get(
     protect,
     controller.me
 );
+
+router.get("/providers", oauthController.providers);
+router.get("/google", oauthController.start("google"));
+router.get("/google/callback", oauthController.callback("google"));
+router.get("/microsoft", oauthController.start("microsoft"));
+router.get("/microsoft/callback", oauthController.callback("microsoft"));
 
 module.exports = router;

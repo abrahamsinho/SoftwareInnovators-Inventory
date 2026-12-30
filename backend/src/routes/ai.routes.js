@@ -34,6 +34,9 @@ const validate = require("../middlewares/validate.middleware");
  *               message:
  *                 type: string
  *                 example: Quiero agregar un módulo de proveedores
+ *               context:
+ *                 type: string
+ *                 description: Contexto inicial opcional del software de referencia; se usa solo para esta respuesta y no se agrega como mensaje de usuario al historial.
  *     responses:
  *       200:
  *         description: Respuesta de la IA

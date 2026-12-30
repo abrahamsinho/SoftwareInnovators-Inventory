@@ -1,13 +1,13 @@
 const express=require('express');const cors=require('cors');const helmet=require('helmet');const cookieParser=require('cookie-parser');const rateLimit=require('express-rate-limit');const swaggerUi=require('swagger-ui-express');const swaggerSpec=require('./config/swagger');
-const authRoutes=require('./routes/auth.routes');const projectRoutes=require('./routes/project.routes');const prototypeRoutes=require('./routes/prototype.routes');const requestRoutes=require('./routes/request.routes');const aiRoutes=require('./routes/ai.routes');const userRoutes=require('./routes/user.routes');const dashboardRoutes=require('./routes/dashboard.routes');const {notFound,errorHandler}=require('./middlewares/error.middleware');
+const {createCorsOptions}=require('./config/cors');
+const authRoutes=require('./routes/auth.routes');const projectRoutes=require('./routes/project.routes');const prototypeRoutes=require('./routes/prototype.routes');const requestRoutes=require('./routes/request.routes');const aiRoutes=require('./routes/ai.routes');const chatRoutes=require('./routes/chat.routes');const userRoutes=require('./routes/user.routes');const dashboardRoutes=require('./routes/dashboard.routes');const {notFound,errorHandler}=require('./middlewares/error.middleware');
 const app=express();app.disable('x-powered-by');app.use(helmet({contentSecurityPolicy:false}));
-const allowedOrigins=(process.env.CLIENT_URL||'http://localhost:5173').split(',').map(x=>x.trim());
-app.use(cors({origin(origin,cb){if(!origin||allowedOrigins.includes(origin))return cb(null,true);return cb(new Error('Origen no permitido por CORS'));},credentials:true}));
+app.use(cors(createCorsOptions()));
 app.use(express.json({limit:'600kb'}));app.use(express.urlencoded({extended:true,limit:'100kb'}));app.use(cookieParser());
 app.get('/api/health',async(req,res)=>{try{await require('./config/database').query('SELECT 1');res.json({success:true,message:'Software Innovators API funcionando',database:'connected',timestamp:new Date().toISOString()});}catch(_){res.status(503).json({success:false,message:'Base de datos no disponible'});}});
 app.use('/api',rateLimit({windowMs:15*60*1000,limit:300,standardHeaders:true,legacyHeaders:false}));
 const authLimiter=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:true,legacyHeaders:false,message:{success:false,message:'Demasiados intentos. Intenta nuevamente más tarde.'}});
 app.use('/api/auth/register',authLimiter);app.use('/api/auth/login',authLimiter);
 app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec,{explorer:true,customSiteTitle:'Software Innovators API Docs'}));
-app.use('/api/auth',authRoutes);app.use('/api/projects',projectRoutes);app.use('/api/prototypes',prototypeRoutes);app.use('/api/requests',requestRoutes);app.use('/api/ai',aiRoutes);app.use('/api/users',userRoutes);app.use('/api/dashboard',dashboardRoutes);
+app.use('/api/auth',authRoutes);app.use('/api/projects',projectRoutes);app.use('/api/prototypes',prototypeRoutes);app.use('/api/requests',requestRoutes);app.use('/api/ai',aiRoutes);app.use('/api/chat',chatRoutes);app.use('/api/users',userRoutes);app.use('/api/dashboard',dashboardRoutes);
 app.use(notFound);app.use(errorHandler);module.exports=app;
