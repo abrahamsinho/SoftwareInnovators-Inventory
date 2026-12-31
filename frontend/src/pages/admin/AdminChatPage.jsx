@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { supportChatApi } from '../services/api.js';
-import './chat.css';
+import { supportChatApi } from '../../services/api.js';
+import '../../styles/chat.css';
 
 function shortTime(value) {
   if (!value) return '';

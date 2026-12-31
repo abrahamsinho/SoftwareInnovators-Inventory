@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { apiUrl, authApi } from '../services/api.js';
-import './auth.css';
+import { apiUrl, authApi } from '../../services/api.js';
+import '../../styles/auth.css';
 
 const providerButtons = [
   { id: 'google', label: 'Google', icon: 'bi-google' },

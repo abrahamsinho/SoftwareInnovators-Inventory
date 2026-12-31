@@ -37,6 +37,9 @@ const validate = require("../middlewares/validate.middleware");
  *               context:
  *                 type: string
  *                 description: Contexto inicial opcional del software de referencia; se usa solo para esta respuesta y no se agrega como mensaje de usuario al historial.
+ *               image:
+ *                 type: string
+ *                 description: Imagen PNG de referencia como data URL para el modelo con visión.
  *     responses:
  *       200:
  *         description: Respuesta de la IA

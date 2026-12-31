@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { requestsApi } from '../services/api.js';
-import './admin.css';
+import { requestsApi } from '../../services/api.js';
+import '../../styles/admin.css';
 
 const statuses = ['pending', 'contacted', 'in_progress', 'accepted', 'rejected', 'closed'];
 const labels = { pending: 'Pendiente', contacted: 'Contactado', in_progress: 'En proceso', accepted: 'Aceptada', rejected: 'Rechazada', closed: 'Cerrada' };

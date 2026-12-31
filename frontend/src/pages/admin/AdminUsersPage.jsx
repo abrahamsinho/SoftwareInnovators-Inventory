@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { usersApi } from '../services/api.js';
-import './admin.css';
+import { usersApi } from '../../services/api.js';
+import '../../styles/admin.css';
 
 export default function AdminUsersPage({ currentUser }) {
   const [users, setUsers] = useState([]);

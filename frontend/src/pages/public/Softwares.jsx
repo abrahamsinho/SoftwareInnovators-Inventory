@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { softwareCatalog } from './softwareCatalog.js';
-import './software.css';
+import '../../styles/software.css';
 
 export default function Softwares() {
   return (

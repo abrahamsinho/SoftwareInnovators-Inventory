@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { supportChatApi } from '../services/api.js';
-import './chat.css';
+import { supportChatApi } from '../../services/api.js';
+import '../../styles/chat.css';
 
 function formatTime(value) {
   return new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit' }).format(new Date(value));

@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import './admin.css';
+import '../../styles/admin.css';
 
 const sections = [
   { to: '/admin/chat', label: 'Mensajes', icon: 'bi-chat-left-text' },

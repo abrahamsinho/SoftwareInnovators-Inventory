@@ -38,7 +38,7 @@ Los listados paginados aceptan `?page=1&limit=12`. Proyectos también aceptan `s
 
 ## Prototipado con IA
 
-En el frontend, usuarios autenticados inician una personalización desde el detalle de un software del catálogo. La conversación funciona como un chat: el contexto del software de referencia se envía al asistente solo en el primer mensaje, y los siguientes mensajes contienen únicamente lo escrito por el usuario. Las paletas de tres colores y las funciones sugeridas se agregan al borrador del mensaje para que el usuario las revise antes de enviarlas. La conversación muestra el HTML/CSS generado en una vista previa aislada. El backend usa `GROQ_API_KEY` y, opcionalmente, `GROQ_MODEL`. Cada respuesta de prototipo se guarda como una versión; al solicitar desarrollo, el formulario envía el historial reciente y los datos de contacto asociados al proyecto.
+Desde el detalle de un software, los usuarios pueden iniciar una cotización con un formulario por pasos, sin un acceso aparte de personalización. La cotización no compromete a contratar. El paso opcional de cambios se divide en dos vistas para evitar una lista larga: cambios sugeridos y funciones adicionales. Las selecciones se incluyen en el campo de detalles de la solicitud existente; no requieren una migración de base de datos. Al enviarla, se informa al usuario que un desarrollador se comunicará con él. El prototipado asistido por IA queda pospuesto y su ruta no se muestra en la aplicación hasta que se retome esa funcionalidad.
 
 ## Primer administrador
 
@@ -51,6 +51,8 @@ No compartas ni publiques el `.env`. Ejecutar de nuevo `db:seed:admin` vuelve a 
 ## Chat y administración
 
 Los usuarios autenticados pueden escribir al equipo desde **Chat**. La conversación y sus mensajes se guardan en PostgreSQL; el panel `/admin/chat` permite al equipo responder y gestionar su estado. Las secciones `/admin/solicitudes` y `/admin/usuarios` permiten revisar solicitudes de desarrollo y administrar cuentas. Las rutas administrativas están protegidas también en el backend y requieren el rol `admin`.
+
+El botón flotante de WhatsApp queda pendiente hasta configurar `VITE_WHATSAPP_URL` en `frontend/.env` con el enlace HTTPS oficial de la plataforma (por ejemplo, un enlace `https://wa.me/...`). Puedes usar `frontend/.env.example` como referencia; reinicia Vite tras configurar la variable.
 
 ## Inicio de sesión con Google y Microsoft
 
